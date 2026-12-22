@@ -7,6 +7,11 @@ Code running on a Tanix TX6 (Allwinner H6, Armbian/Ubuntu 26.04 arm64) set up as
   minimal Wayland kiosk compositor).
 - A headless Node.js service managed by `pm2`.
 
+The reference device now boots this entirely from its internal eMMC (no SD
+card needed) — it was originally set up on an SD card, then moved over with
+Armbian's built-in `armbian-install`, which overwrote the board's original
+stock Android firmware (backed up separately, see `firmware/FLASHING.md`).
+
 ## Layout
 
 | Dir | What |
@@ -14,6 +19,7 @@ Code running on a Tanix TX6 (Allwinner H6, Armbian/Ubuntu 26.04 arm64) set up as
 | `kiosk-app/` | The Electron kiosk app. Deployed to `/opt/kiosk-app/` on the device. See `kiosk-app/README.md` for how it's wired up and how to develop on it. |
 | `node-app/` | Placeholder headless Node server (Express), deployed to `/opt/node-app/` and run under `pm2` as `node-app`. Replace `server.js` with the real service; the `/health` endpoint shape is what the kiosk's "Node Service" card polls. |
 | `system/` | The supporting shell scripts and systemd drop-in that make the kiosk boot automatically, as deployed on the device (not run from this repo — copy to the paths noted below if redeploying). |
+| `firmware/` | Boot artifacts + a script (`tx6-flash.sh`) for flashing this exact setup onto a *different* TX6 board's eMMC over USB FEL mode, for deploying to additional units. See `firmware/FLASHING.md` — note it needs one more file (a ~1.1GB root filesystem image) that isn't in git; the doc says where to get it. |
 
 ## System files — deployed paths
 

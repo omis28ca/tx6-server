@@ -1,0 +1,7 @@
+label: dos
+label-id: 0x52013f42
+device: /dev/mmcblk0
+unit: sectors
+sector-size: 512
+
+/dev/mmcblk0p1 : start=        8192, size=    30203904, type=83
